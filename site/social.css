@@ -1,0 +1,24 @@
+.shareActions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 16px}
+.shareActions :is(a,button){display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;border-radius:8px;font:600 13px/1.45 Kanna,Arial,sans-serif;text-decoration:none;color:var(--green);border:1px solid var(--line);background:white}
+.shareActions :is(a,button):first-child{background:#202024;border-color:#202024;color:white}
+.shareActions a:nth-child(2){background:#116647;border-color:#116647;color:white}
+.shareActions :is(a,button):hover{box-shadow:0 0 0 2px #cb923b}
+.socialIssue{display:flex;flex-direction:column;min-width:0;background:white;border-radius:15px;border:1px solid var(--line)}
+.socialIssue a.issue{flex:1;border:none;box-shadow:none;border-radius:14px 14px 0 0}
+.socialIssue:not(:first-child) a.issue{background:white;color:inherit}
+.socialIssue:not(:first-child) a.issue strong{color:var(--green)}
+.socialIssue:not(:first-child) a.issue :is(span,small){color:var(--green)}
+.socialIssue .shareActions{display:grid;grid-template-columns:1fr 1.3fr;margin:0;padding:12px;border-top:1px solid var(--line);gap:6px}
+.socialIssue .shareActions :is(button,a){font-size:12px;padding:9px 3px;text-align:center}
+.report .shareActions{margin:20px 0 0}
+@media(max-width:640px){.shareActions{display:grid;grid-template-columns:1fr 1.35fr}.shareActions :is(a,button){font-size:12px;padding:9px 3px;text-align:center}}
+.shareActions button:nth-child(2){background:#116647;border-color:#116647;color:#fff}
+#shareBox{border:0;border-radius:16px;padding:20px;width:min(520px,94vw);max-height:94dvh;overflow:auto;background:#faf8f1;color:#163b37;box-shadow:0 20px 80px #0003}
+#shareBox::backdrop{background:#071e20a8}
+.shareTop,.scOptions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.shareTop h2{font-size:24px;margin:0}#scClose{font-size:26px;padding:2px 9px}
+#scImg{width:100%;display:block;border-radius:9px;margin:12px 0}
+#scText{width:100%;padding:12px;resize:vertical;border:1px solid #d2d9d4;border-radius:8px;background:white;color:#172c29;font:15px/1.5 Kanna,Arial;box-sizing:border-box}
+.scOptions>*{flex:auto;background:white;border:1px solid #cdd6d2;color:#103b3a;border-radius:8px;padding:10px 6px;font:600 13px Kanna,Arial;text-align:center;text-decoration:none}
+#scOpen,#scNative{background:#103b3a;color:white;border:0;padding:13px}
+#shareBox p,#scLabel{font-size:14px;line-height:1.5;margin:12px 0}#scLink{width:auto}#shareBox [hidden],#shareBox p:empty{display:none}#scStatus{font-weight:bold}#shareBox :focus-visible{outline:2px solid #b86920}
