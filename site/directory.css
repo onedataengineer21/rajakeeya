@@ -1,0 +1,87 @@
+.explorer{padding:24px 0 40px}
+.explorerLead{padding:clamp(20px,3vw,36px);background:var(--ka-crimson,#103b3a);color:white;border-radius:16px}
+.explorerLead small{color:var(--ka-gold,#ffda9c)}
+.explorerLead h1{color:white;font-size:clamp(34px,4vw,54px);margin:6px 0;line-height:1.2;letter-spacing:-.03em}
+.explorerLead p{margin:0;color:var(--ka-light,#d8e9e5)}
+.metricKeys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.metricKeys button{display:flex;flex-direction:column;text-align:left;align-items:flex-start;justify-content:center;border:1px solid var(--line);border-radius:12px;background:white;color:inherit;padding:14px 18px;font-size:14px;font-weight:500;position:relative}
+.metricKeys button:hover,.memberCards article:hover{border-color:var(--green)}
+.metricKeys b{color:var(--green);font:clamp(24px,2.25vw,32px)/1.25 Georgia,serif;margin-bottom:4px;font-variant-numeric:lining-nums tabular-nums}
+.metricKeys button[aria-pressed=true]{background:var(--ka-wash,#e6f1ed);border-color:var(--green);box-shadow:inset 4px 0 var(--green)}
+.metricKeys button[aria-pressed=true]:after{content:'✓';position:absolute;right:12px;top:10px;color:var(--green)}
+.directorySearch,.directoryFields{display:grid;gap:10px;margin-bottom:10px}
+.directorySearch{grid-template-columns:2fr 1fr auto}
+.directoryFields{grid-template-columns:repeat(4,minmax(0,1fr))}
+.explorer :is(select,input[type=search]),.caForm>*{width:100%;min-width:0;background-color:white;color:inherit;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:15px;height:46px}
+.resultHeading,.viewChoices,.memberName,#comparisonTray:not([hidden]){display:flex;align-items:center;gap:10px}
+.resultHeading{justify-content:space-between;flex-wrap:wrap;margin:22px 0 12px}
+.resultHeading h2{margin:0;font-size:clamp(22px,2vw,30px)}
+.viewChoices{gap:3px;border:1px solid var(--line);border-radius:10px;padding:3px;background:white}
+.viewChoices button{border-radius:7px;padding:7px 15px;font-size:14px;font-weight:600}
+.viewChoices button[aria-pressed=true],.explorer .fields button[aria-pressed=true]{background:var(--green);color:white}
+.memberName{text-align:left}
+.memberName input{width:18px;height:18px;flex:none;cursor:pointer;accent-color:var(--green);padding:0}
+.memberName input:disabled{cursor:default}
+.memberName button{flex:1;min-width:0;text-align:left}
+.memberName .person{min-width:0;font-weight:600}
+.memberName .sub{display:block;font-size:13px;font-weight:400}
+.memberName img,#grid .memberName img{width:45px;height:45px;border-radius:50%;object-fit:cover;object-position:center top;flex:none}
+#comparisonTray{position:sticky;top:8px;z-index:5;flex-wrap:wrap;margin-bottom:16px;background:var(--ka-wash,#e6f1ed);border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:0 5px 16px #102a3014}
+#comparisonTray button{font-size:14px}
+#sideBySide{margin-left:auto}
+#sideBySide:disabled{opacity:.6;cursor:default}
+#compareDialog{width:min(950px,96vw);max-height:90dvh;border:0;border-radius:16px;color:inherit;background:var(--ka-paper,#faf8f1);padding:22px}
+#compareDialog::backdrop{background:#0a2525a6}
+#compareDialog form{float:right;margin:0}
+#compareDialog h2{margin:0 0 22px;font-size:25px}
+#compareDialog th,#compareDialog td{min-width:136px;max-width:230px;white-space:normal;text-align:left;text-transform:none;letter-spacing:0;font-size:14px}
+#compareDialog th:first-child{position:sticky;left:0;background:var(--ka-wash,#e6f1ed)}
+#compareDialog p{font-size:14px}
+.memberCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.memberCards article{border:1px solid var(--line);background:white;border-radius:14px;padding:18px}
+.memberCards p{font-size:14px;color:var(--ka-muted,#47635f);margin:12px 0}
+.memberCards .line{font-size:14px;border-top:1px solid var(--line);padding:8px 0}
+.memberCards b{text-align:right}
+.directoryMap{display:grid;grid-template-columns:1.1fr 1fr;background:white;border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.directoryMap>div:first-child{padding:16px;background:var(--ka-wash,#eef3f0);text-align:center}
+.directoryMap .key{display:inline-flex;font-size:13px;margin:4px 8px}
+.directoryMap svg{width:100%;height:470px;display:block}
+.directoryMap path{stroke:white;stroke-width:.8;vector-effect:non-scaling-stroke;fill-rule:evenodd}
+.directoryMap a:is(:hover,:focus) path{fill:var(--green)}
+.directoryMap>div:last-child{max-height:550px;overflow:auto}
+.directoryMap .memberName{padding:14px;border-bottom:1px solid var(--line)}
+.outcome{display:inline-block;padding:2px 8px;background:#eeefeb;color:#4c5554;font-size:12px;border-radius:6px;margin-top:5px;line-height:1.5}
+.outcome.won{color:#145c43;background:#def3e7}
+.outcome.lost{color:#803c20;background:#faeae0}
+.caRow small{text-transform:none}
+.career{margin:26px 0}
+.career h2{margin-bottom:6px}
+.career p{font-size:14px;margin-top:0;color:var(--ka-muted,#47635f)}
+.career>div{display:flex;overflow-x:auto;gap:12px;padding:4px}
+.career a{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;flex:1 0 230px;max-width:400px;color:inherit;text-decoration:none;font-size:14px;background:white;border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.career a[aria-current],.career a:hover{background:var(--ka-wash,#e6f1ed);border-color:var(--green)}
+.career a strong,.career a span:not(.outcome){grid-column:1/-1}
+.career a b{color:var(--green);font-size:17px}
+.career a .outcome{margin:0}
+html[lang=kn] .explorerLead h1{letter-spacing:0;line-height:1.5}
+@media(max-width:1000px){
+ .memberCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .directoryFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .metricKeys button{padding:12px;font-size:13px}
+ .metricKeys b{font-size:21px}
+}
+@media(max-width:760px){
+ .metricKeys{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .directorySearch{grid-template-columns:1fr auto}
+ .directorySearch input{grid-column:1/-1}
+ .directoryMap,.memberCards{grid-template-columns:1fr}
+ .directoryMap svg{height:350px}
+ .directoryMap>div:last-child{max-height:320px}
+ .explorer :is(select,input[type=search]),.caForm>*{font-size:14px;padding:8px}
+ .metricKeys button[aria-pressed=true]:after{display:none}
+ #comparisonTray{gap:6px 12px}
+ #comparisonTray button{font-size:13px}
+ #compareDialog{padding:12px}
+ #compareDialog th,#compareDialog td{min-width:105px;padding:10px 7px}
+ .career a{flex-basis:80%}
+}

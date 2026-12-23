@@ -11,7 +11,6 @@ return '<b>'+(v==null?t('Unavailable','ಲಭ್ಯವಿಲ್ಲ'):v+'%')+'</b
 }
 const wiki=y=>link('https://en.wikipedia.org/wiki/'+y+'_Karnataka_Legislative_Assembly_election','Wikipedia '+y)
 const row=(l,r)=>'<div class="rrow"><div>'+l+'</div><div>'+r+'</div></div>'
-const history=d=>R(d)[0].map(([y,n,p])=>row(wiki(y),y===2018?'<a href="#2018/'+d.id+'/profile">'+esc(n)+' · '+esc(p)+' →</a>':esc(n)+' · '+esc(p))).join('')+row('2023',d.n+' · '+short(d))
 function tickets(d){
 const when=x=>x[3].match(/-(20\d\d)$/)?.[1]||x[0]
 let event=['8465','7394','7415','6919','7760','7531'].includes(d.id)?link('https://indianexpress.com/article/cities/bangalore/karnataka-bengaluru-news-live-17-disqualified-mlas-join-bjp-bypolls-candidates-announce-congress-jds-6118930/lite/',t('Joined BJP · 14 Nov 2019','ಬಿಜೆಪಿ ಸೇರ್ಪಡೆ · 14 ನವೆಂಬರ್ 2019')):d.id==='7828'?link('https://www.newindianexpress.com/states/karnataka/2023/Apr/14/denied-bjp-ticket-former-deputy-cm-savadi-joins-congress-in-poll-bound-karnataka-2565937.html',t('Joined INC · 14 Apr 2023','ಕಾಂಗ್ರೆಸ್ ಸೇರ್ಪಡೆ · 14 ಏಪ್ರಿಲ್ 2023')):''
@@ -19,8 +18,26 @@ return R(d)[4].slice().sort((a,b)=>when(a)-when(b)||a[3].length-b[3].length).map
 }
 const pages=()=>({attendance:t('Attendance','ಹಾಜರಾತಿ'),funds:t('Local funds','ಸ್ಥಳೀಯ ಅನುದಾನ'),history:t('Election archive','ಚುನಾವಣಾ ಫಲಿತಾಂಶ'),party:t('Party changes','ಪಕ್ಷ ಬದಲಾವಣೆ'),family:t('Political families','ರಾಜಕೀಯ ಕುಟುಂಬಗಳು')})
 const tabs=key=>'<div class="rtabs">'+Object.entries(pages()).map(([k,v])=>'<a '+(k===key?'aria-current="page"':'')+' href="#records/'+k+'">'+v+'</a>').join('')+'</div>'
+function seatHistory(d){
+ const old=poll18[d.id]
+ const gap=d.margin-old.margin
+ const history=[...recordsData[d.id][0],[2023,d.n,short(d)]]
+ const years=history.map(([year,name,party])=>{
+  const href='#candidates/results/'+d.id+'/'+year
+  return `<a href="${href}"><small>${year} ↗</small><strong>${esc(party)}</strong><span>${esc(name)}</span></a>`
+ }).join('')
+ return `<section class="seatHistory"><div class="chartHead"><div><small>AC ${boundaries[d.id][0]} · ${seat(d)}</small>
+  <h2>${t('Who won this seat?','ಈ ಕ್ಷೇತ್ರದಲ್ಲಿ ಗೆದ್ದವರು ಯಾರು?')}</h2></div>
+  <a class="btn" href="#candidates/results/${d.id}/2023">${t('All 2023 results','2023ರ ಎಲ್ಲಾ ಫಲಿತಾಂಶಗಳು')} →</a></div>
+  <div class="seatYears">${years}</div>
+  <div class="gapTrend"><b>${t('Winning margin','ಗೆಲುವಿನ ಅಂತರ')}</b>
+  ${[[2018,old.margin],[2023,d.margin]].map(([year,v])=>`<div>${year}<span class="scale"><i style="width:${100*v/Math.max(old.margin,d.margin,1)}%"></i></span><b>${num(v)}</b></div>`).join('')}
+  <a href="#elections/${d.id}">${t('Margin change','ಮತಗಳ ಅಂತರದಲ್ಲಿ ಬದಲಾವಣೆ')} ${gap>0?'+':''}${num(gap)} →</a></div>
+  <p>${t('General elections only','ಸಾರ್ವತ್ರಿಕ ಚುನಾವಣೆಗಳು ಮಾತ್ರ')} · ${history.slice(0,-1).map(([year])=>wiki(year)).join(' · ')} · <a href="#sources">${t('Sources and limitations','ಮೂಲಗಳು ಮತ್ತು ಮಿತಿಗಳು')}</a></p></section>`
+}
 function profile(d){
-$('main').insertAdjacentHTML('beforeend','<section class="rec panel"><small>'+seat(d)+'</small><h2>'+pages().attendance+'</h2>'+row(link(prs,'PRS · '+period()),attendance(d))+'<h2>'+t('Winning tickets for this MLA','ಈ ಶಾಸಕರು ಗೆದ್ದ ಪಕ್ಷಗಳು')+'</h2>'+tickets(d)+'<h2>'+t('Constituency winners','ಕ್ಷೇತ್ರದ ವಿಜೇತರು')+'</h2>'+history(d)+tabs('')+'</section>')
+ document.querySelector('main .stats').insertAdjacentHTML('afterend',seatHistory(d))
+$('main').insertAdjacentHTML('beforeend','<section class="rec panel"><small>'+seat(d)+'</small><h2>'+pages().attendance+'</h2>'+row(link(prs,'PRS · '+period()),attendance(d))+'<h2>'+t('Winning tickets for this MLA','ಈ ಶಾಸಕರು ಗೆದ್ದ ಪಕ್ಷಗಳು')+'</h2>'+tickets(d)+tabs('')+'</section>')
 }
 function funds(){
 let fields=[t('Allocation','ಹಂಚಿಕೆ'),t('Released','ಬಿಡುಗಡೆ'),t('Spent','ವೆಚ್ಚ'),t('Works recommended','ಶಿಫಾರಸು ಮಾಡಿದ ಕಾಮಗಾರಿಗಳು'),t('Completed','ಪೂರ್ಣಗೊಂಡವು')]

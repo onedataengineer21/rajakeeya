@@ -5,21 +5,25 @@ const amount=v=>v==null?'—':cr(v)
 const path=(d,dual=false)=>'#'+(dual?'elections':'2018')+'/'+d.id
 let focusId='7799',layer=0,zoom=1,dual=false,active=false,query='',filter=0
 function now(d){return {...d,p:short(d),female:mapLayers.women.has(d.id),share:100*d.v/d.total,k:d.k==null||d.k===''?null:+d.k}}
-function layers(){return [
+function layers(){
+const education=mapLayers.education()
+return [
 [t('Party','ಪಕ್ಷ'),[...party,t('Others','ಇತರೆ')],['#377fba','#e68a3c','#42946d','#9160a8'],x=>party.includes(x.p)?party.indexOf(x.p):3],
 [t('Assets','ಆಸ್ತಿ'),['< ₹1','₹1–<5','₹5–<20','₹20–<100','₹100+'].map(a=>a+t(' cr',' ಕೋಟಿ')),['#a9dfda','#57baba','#328ca6','#385d94','#342557'],x=>x.a==null?-1:[1,5,20,100,Infinity].findIndex(a=>x.a<a*1e7)],
 [t('Age','ವಯಸ್ಸು'),['<40','40–49','50–59','60–69','70+'],['#abded9','#60b9b9','#3087a1','#36589a','#39245e'],x=>!+x.age?-1:[40,50,60,70,Infinity].findIndex(a=>x.age<a)],
 [t('Gender','ಲಿಂಗ'),[t('Women','ಮಹಿಳೆಯರು'),t('Men','ಪುರುಷರು')],['#b83b48','#55889f'],x=>x.female?0:1],
+[education.title,education.labels,education.colors,education.index],
 [t('Declared cases','ಘೋಷಿತ ಪ್ರಕರಣಗಳು'),['0','1','2–4','5+'],['#70b6a8','#efc273','#d97b45','#913a38'],x=>x.k==null||!isFinite(x.k)?-1:x.k<2?x.k:x.k<5?2:3]
 ]}
 function maps(){
-let [,labels,colors,idx]=layers()[layer]
+let [title,labels,colors,idx]=layers()[layer]
 let d=find(focusId),b=boundaries[d.id]
 $('ymaps').innerHTML=(dual?[2018,2023]:[2018]).map(y=>{
 let counts=labels.map(()=>0).concat(0)
 let shapes=data.map(a=>{let x=y===2018?old(a):now(a),i=idx(x);counts[i<0?labels.length:i]++
 return '<path data-id="'+a.id+'" d="'+boundaries[a.id][1]+'" fill="'+(colors[i]||'#afb9bc')+'"><title>'+seat(a)+' · '+x.n+' · '+(labels[i]||'—')+'</title></path>'}).join('')
-return '<div class=ymap><h2>'+y+'</h2><div class=ylegend>'+labels.concat(t('Unknown','ಮಾಹಿತಿ ಇಲ್ಲ')).map((l,i)=>counts[i]?'<span><i style="background:'+(colors[i]||'#afb9bc')+'"></i>'+l+' <b>'+counts[i]+'</b></span>':'').join('')+'</div><svg viewBox="10 -5 366 565" fill-rule="evenodd">'+shapes+'<path class=selected d="'+b[1]+'" fill="none"/></svg></div>'
+const summary=title===mapLayers.education().title?'<div class=ylegend>'+mapLayers.educationSummary(y===2018?data.map(old):data)+'</div>':''
+return '<div class=ymap><h2>'+y+'</h2>'+summary+'<div class=ylegend>'+labels.concat(t('Unknown','ಮಾಹಿತಿ ಇಲ್ಲ')).map((l,i)=>counts[i]?'<span><i style="background:'+(colors[i]||'#afb9bc')+'"></i>'+l+' <b>'+counts[i]+'</b></span>':'').join('')+'</div><svg viewBox="10 -5 366 565" fill-rule="evenodd">'+shapes+'<path class=selected d="'+b[1]+'" fill="none"/></svg></div>'
 }).join('')
 for(let svg of $('ymaps').querySelectorAll('svg')){
 let r=svg.querySelector('.selected').getBBox(),w=366/zoom,h=565/zoom

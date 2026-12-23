@@ -13,6 +13,88 @@ header nav{gap:16px}header nav a.on{color:var(--ka-crimson,#11685e);text-decorat
 .fields a.btn i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px}
 .partygrid td:first-child,.partygrid th:first-child{position:sticky;left:0;background:white;white-space:normal;min-width:140px}
 .partygrid td{font-variant-numeric:tabular-nums}
+.discoveryPage{padding:30px 0}
+.marginPicker{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;padding:18px 0;border-bottom:1px solid var(--line)}
+.marginPicker label{font-weight:700}
+.marginPicker select{max-width:100%;min-width:0}
+.marginPicker a{display:inline-block;margin-right:15px}
+.marginPicker div:empty{display:none}
+.storyMast,.storyFilters,.finishBoard>div,.storyPlot figcaption{display:flex;align-items:center;gap:12px}
+.storyMast{justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}
+.storyMast h1{font-size:clamp(38px,4vw,58px);margin:6px 0 0;line-height:1.18}
+.storyFilters{flex-wrap:wrap;gap:6px}
+.storyFilters a{border:1px solid var(--line);border-radius:24px;background:white;font-size:14px;font-weight:600;text-decoration:none;padding:9px 15px}
+.storyFilters a[aria-current],.storyFilters a:hover{color:white;background:var(--green);border-color:var(--green)}
+.storyGrid,.storyIndex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:18px 0 32px;align-items:start}
+.discovery{display:flex;flex-direction:column;background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;align-self:stretch}
+.discovery>a{display:flex;flex:1;flex-direction:column;color:inherit;text-decoration:none;padding:23px;gap:20px}
+.discovery>a:focus-visible{outline-offset:-5px}
+.discovery:hover{border-color:var(--green)}
+.storyCopy h2{font-size:clamp(22px,2vw,28px);line-height:1.22;letter-spacing:-.02em;margin:0}
+.storyCopy strong{display:block;font:normal 56px/1.1 Georgia,serif;color:var(--green);margin:10px 0;font-variant-numeric:tabular-nums}
+.storyCopy p{margin:12px 0 0;font-size:15px;color:var(--ka-muted,#46605c)}
+.storyPlot{margin:auto 0 0;color:var(--green)}
+.storyPlot svg{display:block;width:100%;max-height:92px}
+.storyPlot figcaption{font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums}
+.storyTrack{background:#e4eae6;border-radius:5px;height:12px;overflow:hidden}
+.storyTrack i{display:block;height:100%;background:currentColor;transform-origin:left}
+.readStory{color:var(--green);font-size:14px;font-weight:700}
+.discovery>a:hover .readStory{text-decoration:underline;text-underline-offset:4px}
+.discovery details{border-top:1px solid var(--line);background:var(--ka-wash,#f3f6f3)}
+.discovery summary{padding:11px 23px;cursor:pointer;font:600 14px/1.5 Kanna,Arial,sans-serif;color:var(--green)}
+.discovery .shareActions{margin:0;padding:0 14px 14px}
+.spotlight{color:white;background:var(--ka-crimson,#103b3a);border:0}
+.spotlight>a{display:grid;grid-template-columns:1.15fr 1fr;gap:18px 7%;padding:clamp(24px,3vw,44px);align-items:center}
+.spotlight .storyCopy h2{color:white;font-size:clamp(30px,3vw,44px)}
+.spotlight .storyCopy strong{font-size:clamp(68px,7vw,98px);margin:0}
+.spotlight :is(.storyCopy strong,small,.readStory,.storyPlot){color:var(--ka-gold,#ffda9c)}
+.spotlight .storyCopy p{color:var(--ka-light,#d5e5df);max-width:52ch}
+.spotlight .storyPlot,.finishBoard{grid-column:2;grid-row:1/3;margin:0;border-radius:12px;background:#ffffff12;border:1px solid #ffffff38;padding:24px}
+.spotlight .storyTrack{background:#ffffff40}
+.spotlight .storyPlot circle[fill="#d6ded9"]{fill:#ffffff50}
+.spotlight details{background:#0001;border-color:#ffffff30}
+.spotlight summary{color:white}
+.finishBoard>div{justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff30;font-variant-numeric:tabular-nums}
+.finishBoard>div:last-child{border:none;color:var(--ka-gold,#ffda9c);padding-bottom:0}
+.finishBoard .finishWinner{justify-content:flex-start;padding-top:0;padding-bottom:18px}
+.finishWinner img{width:62px;height:62px;border-radius:50%;object-fit:cover;background:white}
+.finishBoard b{display:block;font-size:22px}
+.storyIndex{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.storyIndex a{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line);text-decoration:none}
+.storyIndex a:hover{text-decoration:underline}
+.storyIndex b{font:26px Georgia,serif;min-width:48px}
+.storyIndex span{margin-left:auto}
+html[lang=kn] .storyCopy h2{line-height:1.55;letter-spacing:0;font-size:22px}
+html[lang=kn] .storyMast h1{line-height:1.5}
+@media(prefers-reduced-motion:no-preference){
+ .storyTrack i{animation:storyFill .7s ease-out}
+ @keyframes storyFill{from{transform:scaleX(0)}}
+}
+@media(max-width:960px){.storyGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .storyGrid,.storyIndex,.spotlight>a{grid-template-columns:1fr}
+ .spotlight .storyPlot,.finishBoard{grid-column:1;grid-row:auto;padding:16px}
+ .storyFilters a{padding:8px 11px;font-size:13px}
+ .discovery>a{padding:19px;gap:16px}
+ .finishBoard b{font-size:18px}
+ .storyMast{gap:18px}
+}
+.intro.party-heading{padding:18px 0;margin:0}
+.party-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border:1px solid var(--ka-rule,#d4ded8);background:var(--ka-rule,#d4ded8);border-radius:14px;overflow:hidden;margin:0}
+.party-summary div{background:white;padding:16px 20px;display:flex;flex-direction:column;gap:6px}
+.party-summary dt{font-size:14px;font-weight:600;color:var(--ka-muted,#45635e)}
+.party-summary dd{margin:auto 0 0;font-size:clamp(19px,2vw,26px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3}
+.party-summary div:nth-child(-n+4){background:var(--ka-crimson,#103b3a);color:var(--ka-gold,#ffdaa3)}
+.party-summary div:nth-child(-n+4) dt{color:white}
+.party-context{font-size:14px;color:var(--ka-muted,#45635e);margin:10px 0 22px}
+.party-filter{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0}
+.party-filter h2{margin:0}
+@media(max-width:760px){
+ .party-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .party-summary div{padding:12px}
+ .party-summary dt{font-size:13px}
+ .party-summary dd{font-size:clamp(16px,4.4vw,21px);overflow-wrap:anywhere}
+}
 .partygrid th{font-size:13px}.hist .track{height:9px}
 html[lang=kn] .issue h2{font-size:22px;line-height:1.6}
 @media(max-width:1270px){header{grid-template-columns:1fr auto minmax(175px,26%);gap:10px 18px}header nav{grid-column:1/-1;grid-row:2;justify-content:space-between}}

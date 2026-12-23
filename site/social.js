@@ -47,6 +47,7 @@ const el=id=>box.querySelector('#sc'+id),status=s=>el('Status').textContent=s
 el('Img').src=img;el('Img').alt=titles.get(key)
 el('File').href=img;el('File').download='Rajakeeya-'+name+'.png'
 el('Text').value=message;el('Label').hidden=!online
+el('Link').checked=online
 const full=()=>el('Text').value.trim()+(el('Link').checked?'\n\n'+url:'')
 const app=mode===1?'WhatsApp':'X'
 const hint=t('The caption opens in '+app+'. Paste the copied image or attach the PNG before sending.','ಬರಹ '+app+' ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ. ಕಳುಹಿಸುವ ಮೊದಲು ಚಿತ್ರವನ್ನು ಅಂಟಿಸಿ ಅಥವಾ PNG ಸೇರಿಸಿ.')
@@ -79,14 +80,7 @@ if(win){win.opener=null;win.location.replace(link)}else status(t('Image copied. 
 function enhance(page){
 if(page==='story'){
 let h=document.querySelector('.report h1')
-if(h){document.querySelector('.report .tools').outerHTML=tools('story-'+location.hash.split('/')[1],h.textContent);document.title=h.textContent+' | ರಾಜಕೀಯ'}
-}
-if(page==='stories'||page==='story'){
-document.querySelectorAll('.issues a.issue').forEach(a=>{
-let card=document.createElement('div');card.className='socialIssue'
-a.replaceWith(card);card.append(a)
-card.insertAdjacentHTML('beforeend',tools('story-'+a.hash.split('/')[1],a.querySelector('strong').textContent+' '+a.querySelector('h2').textContent))
-})
+if(h)document.title=h.textContent+' | ರಾಜಕೀಯ'
 }
 if(page==='elections'){
 let panel=document.querySelector('.yintro')

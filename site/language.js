@@ -20,7 +20,7 @@ for(let d of data){
 if(kn){
  document.getElementById('parties').textContent='ಪಕ್ಷಗಳು'
  document.getElementById('stories').textContent='ನಿಮಗೆ ಗೊತ್ತೇ?'
- for(let [id,txt] of Object.entries({start:'ಮುಖಪುಟ',all:'ಶಾಸಕರ ಪಟ್ಟಿ',cmp:'ಹೋಲಿಕೆ',list:'ನನ್ನ ಪಟ್ಟಿ'}))document.getElementById(id).textContent=txt
+ for(let [id,txt] of Object.entries({start:'ಮುಖಪುಟ',all:'ಶಾಸಕರ ಪಟ್ಟಿ',cmp:'ಹೋಲಿಕೆ'}))document.getElementById(id).textContent=txt
  document.querySelector('nav a:last-child').textContent='ಮೂಲಗಳು'
  document.getElementById('q').placeholder='ಶಾಸಕರು ಅಥವಾ ಕ್ಷೇತ್ರ'
  document.getElementById('q').setAttribute('aria-label','ಶಾಸಕರು ಅಥವಾ ಕ್ಷೇತ್ರ')
@@ -37,18 +37,93 @@ function restore(){
  document.fonts.ready.then(()=>scrollTo(0,resume.scroll))
  }
 }
-async function card(id){await document.fonts.load('bold 36px Kanna','ರಾಜಕೀಯ');
- const d=find(id),c=document.createElement('canvas');c.width=1080;c.height=1080
- let ctx=c.getContext('2d')
- ctx.fillStyle=(document.documentElement.dataset.palette==='green'?'#103b3a':'#841f2d');ctx.fillRect(0,0,1080,1080)
- function line(s,y,size,color='#fff',x=65,width=950){ctx.fillStyle=color;ctx.font='bold '+size+'px Kanna,Arial';ctx.fillText(s,x,y,width)}
- line('ರಾಜಕೀಯ     /     '+(kn?'ಕರ್ನಾಟಕ':'Karnataka')+' 2023',100,36,(document.documentElement.dataset.palette==='green'?'#ffda9c':'#f4c542'))
- line(d.n,245,74);line(seat(d)+'  ·  '+short(d),327,42,(document.documentElement.dataset.palette==='green'?'#b6d8d1':'#ffe7cd'))
- let labels=kn?['ಮತಗಳ ಪಾಲು','ಗೆಲುವಿನ ಅಂತರ','ಘೋಷಿತ ಆಸ್ತಿ','ಸಾಲ ಕಳೆದ ಬಳಿಕ','ಬಾಕಿ ಪ್ರಕರಣಗಳು']:['Vote share','Winning margin','Declared assets','After liabilities','Pending cases']
- ;[pct(share(d)),num(d.margin),amount(d.a),amount(d.net),num(d.pending)].forEach((v,i)=>{line(labels[i],455+92*i,38,(document.documentElement.dataset.palette==='green'?'#c6dfd9':'#ffe7cd'),65,530);line(v,455+92*i,42,'white',630,400)})
- line(kn?'ಮೇ 2023ರ ಮಾಹಿತಿ · ಬಾಕಿ ಪ್ರಕರಣ ಎಂದರೆ ಅಪರಾಧ ಸಾಬೀತಾಗಿದೆ ಎಂದಲ್ಲ.':'May 2023 disclosures · A pending case does not establish guilt.',950,26)
- line('ADR / MyNeta   ·   '+location.host+'/?lang='+(kn?'kn':'en')+'#mla/'+id,1014,25,(document.documentElement.dataset.palette==='green'?'#ffda9c':'#f4c542'))
- let a=document.createElement('a');a.download='ರಾಜಕೀಯ-'+d.id+'-'+(kn?'kn':'en')+'.png';a.href=c.toDataURL();a.click()
+function card(id){
+ const d=find(id)
+ const known=d.a!=null
+ return reportCard({
+  title:d.n,subtitle:seat(d)+'   ·   '+short(d),path:'mla/'+d.id,
+  rows:[
+   [tr('Vote share','ಮತಗಳ ಪಾಲು'),pct(share(d)),share(d)/100],
+   [tr('Winning margin','ಗೆಲುವಿನ ಅಂತರ'),num(d.margin)],
+   [tr('Education','ಶಿಕ್ಷಣ'),known?d.e:'—'],
+   [tr('Declared assets','ಘೋಷಿತ ಆಸ್ತಿ'),amount(d.a)],
+   [tr('Liabilities','ಸಾಲ'),amount(d.l)],
+   [tr('Pending cases','ಬಾಕಿ ಪ್ರಕರಣಗಳು'),num(d.pending)]
+  ],
+  notes:[known?tr('Household declarations at filing.','ಪ್ರಮಾಣಪತ್ರದಲ್ಲಿ ಘೋಷಿಸಿದ ಕುಟುಂಬದ ವಿವರಗಳು.'):tr('Affidavit unavailable. Dashes indicate missing data.','ಪ್ರಮಾಣಪತ್ರ ಲಭ್ಯವಿಲ್ಲ. ಗೆರೆಗಳು ಮಾಹಿತಿ ಇಲ್ಲದಿರುವುದನ್ನು ಸೂಚಿಸುತ್ತವೆ.'),
+   tr('A pending case does not establish guilt.','ಬಾಕಿ ಪ್ರಕರಣ ಅಪರಾಧದ ಪುರಾವೆಯಲ್ಲ.')]
+ })
+}
+
+async function reportCard({title,subtitle,path,rows,notes}){
+ const lang=kn?'kn':'en'
+ const url=location.origin+'/?lang='+lang+'#'+path
+ const fileName='Rajakeeya-'+path.replace('/','-')+'-'+lang+'.png'
+ const dialog=document.createElement('dialog')
+ dialog.className='reportPreview'
+ dialog.setAttribute('aria-labelledby','previewTitle')
+ dialog.innerHTML=`<div class="chartHead"><h2 id="previewTitle">${tr('Share a snapshot','ಚಿತ್ರ ಹಂಚಿ')}</h2>
+ <button class="btn" aria-label="${tr('Close','ಮುಚ್ಚಿ')}">×</button></div>
+ <canvas width="1080" height="1350" role="img"></canvas>
+ <div class="shareActions"><button hidden data-send>${tr('Share image','ಚಿತ್ರ ಹಂಚಿ')} ↗</button>
+ <button data-copy>${tr('Copy link','ಲಿಂಕ್ ನಕಲಿಸಿ')}</button>
+ <a href="https://wa.me/?text=${encodeURIComponent(title+' · '+subtitle+' '+url)}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+ <a hidden data-save>${tr('Download PNG','ಚಿತ್ರ ಉಳಿಸಿ')} ↓</a></div>
+ <div role="status"></div></dialog>`
+ document.body.append(dialog)
+ const get=s=>dialog.querySelector(s)
+ const status=get('[role=status]')
+ const canvas=get('canvas')
+ canvas.setAttribute('aria-label',[title,subtitle,...rows.map(([k,v])=>k+' '+v),...notes].join('. '))
+ let objectUrl
+ dialog.onclose=()=>{if(objectUrl)URL.revokeObjectURL(objectUrl);dialog.remove()}
+ get('button').onclick=()=>dialog.close()
+ get('[data-copy]').onclick=async()=>{
+  try{await navigator.clipboard.writeText(url);status.textContent=tr('Link copied','ಲಿಂಕ್ ನಕಲಾಗಿದೆ')}
+  catch{status.textContent=url}
+ }
+ dialog.showModal()
+ await document.fonts.load('bold 40px Kanna','ರಾಜಕೀಯ').catch(()=>{})
+ if(!dialog.open)return
+ const ctx=canvas.getContext('2d')
+ const green=document.documentElement.dataset.palette==='green'
+ const ink=green?'#103b3a':'#751d2a',accent=green?'#a5e6d3':'#ffdc73'
+ function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
+ function line(value,x,y,size,color,width=944,align='left'){
+  ctx.textAlign=align
+  ctx.fillStyle=color
+  ctx.font='bold '+size+'px Kanna,Arial,sans-serif'
+  ctx.fillText(value,x,y,width)
+ }
+ rect(0,0,1080,1350,ink)
+ line('ರಾಜಕೀಯ    /    '+tr('Karnataka Assembly','ಕರ್ನಾಟಕ ವಿಧಾನಸಭೆ')+'    ·    2023',68,92,36,accent)
+ line(title,68,209,74,'white')
+ line(subtitle,68,287,40,'white')
+ rect(0,350,1080,765,'#fbfaf5')
+ rows.forEach(([label,value,portion,color],i)=>{
+  const y=425+123*i
+  line(label,68,y,36,ink,490)
+  line(value,1012,y,43,ink,425,'right')
+  rect(68,y+35,944,portion==null?2:12,'#e4e4dc')
+  if(portion!=null)rect(68,y+35,944*portion,12,color||ink)
+ })
+ notes.forEach((v,i)=>line(v,68,1180+i*50,30,'white'))
+ line('ADR / MyNeta   ·   '+url.replace(/^https?:\/\//,''),68,1301,26,accent)
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve))
+ if(!dialog.open||!blob)return
+ const save=get('[data-save]')
+ save.href=objectUrl=URL.createObjectURL(blob)
+ save.download=fileName
+ save.hidden=false
+ const file=new File([blob],fileName,{type:'image/png'})
+ if(navigator.canShare?.({files:[file]})){
+  const send=get('[data-send]')
+  send.hidden=false
+  send.onclick=async()=>{
+   try{await navigator.share({files:[file],text:title+' · '+url})}
+   catch(e){if(e.name!=='AbortError')status.textContent=tr('Download the PNG to share it.','ಹಂಚಲು ಚಿತ್ರ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.')}
+  }
+ }
 }
 if(kn){
  const f=document.getElementById('sources'),urls=[...f.querySelectorAll('a')].map(a=>a.href),ref=(i,s)=>'<a href="'+urls[i]+'">'+s+'</a>'
